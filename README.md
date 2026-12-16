@@ -2,7 +2,9 @@
 
 [연구실](https://hcds-optix-lab.aister.chatgpt.site/) · [Fast Campus 이론 강의](https://hcds-optix-lab.aister.chatgpt.site/courses.html) · [실습 코드 내려받기](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/archive/refs/heads/main.zip)
 
-**지금 실습할 수 있는 강의**　[OpenGL 01 · 삼각형을 그리는 세 개의 정점](OpenGL/01-Triangle/README.md)
+**OpenGL 01 · 삼각형을 그리는 세 개의 정점**
+
+[실습 영상 보기 · 6분 03초](https://hcds-optix-lab.aister.chatgpt.site/programming.html) · [실습 안내](OpenGL/01-Triangle/README.md) · [1080p MP4와 한국어 자막](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/gl01-v1.0)
 
 정점 세 개를 직접 입력하고 색을 바꾼 뒤, 빌드에 성공해도 삼각형이 사라지는 이유를 찾아봅니다. 아래 그림은 같은 프로그램을 수정하며 GPU에서 읽은 실제 결과입니다.
 

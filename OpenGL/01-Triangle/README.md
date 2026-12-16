@@ -1,5 +1,7 @@
 # OpenGL 01 · 삼각형을 그리는 세 개의 정점
 
+[HCDS Lab에서 영상 보기](https://hcds-optix-lab.aister.chatgpt.site/programming.html) · [GitHub에서 영상과 자막 받기](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/gl01-v1.0)
+
 **숫자 하나를 바꾸면 왜 삼각형이 사라질까요?** 세 정점의 위치와 색을 직접 지정하고, 빌드가 성공해도 도형이 보이지 않는 상황을 재현합니다.
 
 | 시작 | 완성 | 도전 |
