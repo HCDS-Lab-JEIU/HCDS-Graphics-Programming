@@ -1,0 +1,22 @@
+if(NOT WIN32)
+  message(FATAL_ERROR "The Direct3D 11 labs require Windows and the Windows SDK.")
+endif()
+set(ROOM_DIR "${CMAKE_CURRENT_LIST_DIR}")
+set(BASE_DIR "${ROOM_DIR}/../Common")
+add_library(Room STATIC "${BASE_DIR}/lab.cpp" "${ROOM_DIR}/room.cpp" "${ROOM_DIR}/room.h")
+target_include_directories(Room PUBLIC "${BASE_DIR}" "${ROOM_DIR}" "${ROOM_DIR}/../../Shared")
+target_compile_features(Room PUBLIC cxx_std_17)
+target_compile_definitions(Room PUBLIC WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
+target_link_libraries(Room PUBLIC d3d11 dxgi d3dcompiler user32)
+
+enable_testing()
+foreach(case IN ITEMS Start Solution Bug Challenge)
+  add_executable(${case} ${case}/main.cpp)
+  target_link_libraries(${case} PRIVATE Room)
+  if(NOT case STREQUAL "Start")
+    add_test(NAME DX${LESSON}.${case} COMMAND "${CMAKE_COMMAND}"
+      -DPROGRAM=$<TARGET_FILE:${case}> -DCASE=${case} -DLESSON=${LESSON}
+      -P "${ROOM_DIR}/CheckFrame.cmake")
+  endif()
+endforeach()
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT Start)

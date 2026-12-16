@@ -1,0 +1,16 @@
+# Check the sign of V at two heights on the back wall.
+if(CASE STREQUAL "Solution")
+  expect_pixel(300 165 42 201 0)
+  expect_pixel(300 335 39 39 0)
+  expect_pixel(571 202 176 224 0)
+elseif(CASE STREQUAL "Bug")
+  expect_pixel(300 165 42 54 0)
+  expect_pixel(300 335 39 216 0)
+  expect_pixel(571 202 176 31 0)
+else()
+  # Back wall +Z, floor +Y, left wall +X, rotated yellow box.
+  expect_pixel(300 165 128 128 255)
+  expect_pixel(708 385 128 255 128)
+  expect_pixel(100 165 255 128 128)
+  expect_pixel(360 355 84 128 247)
+endif()
