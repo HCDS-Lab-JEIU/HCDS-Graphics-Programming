@@ -1,0 +1,15 @@
+build/
+out/
+.vs/
+.vscode/
+CMakeUserPresets.json
+*.user
+*.ppm
+*.obj
+*.exe
+*.pdb
+*.mp4
+*.wav
+*.mp3
+*.zip
+.DS_Store
