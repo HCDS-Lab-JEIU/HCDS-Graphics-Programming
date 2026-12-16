@@ -1,20 +1,25 @@
-# HCDS Lab · Graphics Programming
+# HCDS Lab · 그래픽스 API 입문
 
-[연구실](https://hcds-optix-lab.aister.chatgpt.site/) · [Fast Campus 이론 강의](https://hcds-optix-lab.aister.chatgpt.site/courses.html) · [실습 코드 내려받기](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/archive/refs/heads/main.zip)
+[강의실](https://hcds-optix-lab.aister.chatgpt.site/programming.html) · [실습 코드 전체 받기](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/archive/refs/heads/main.zip) · [MP4 8편과 한국어 자막](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/api-v1.0) · [Fast Campus 이론 15강](https://hcds-optix-lab.aister.chatgpt.site/courses.html)
 
-**OpenGL 01 · 삼각형을 그리는 세 개의 정점**
+두 트랙 중 **한 가지를 골라 4강**을 따라가세요. C++로 세 점을 찍는 일부터 시작해 노란 상자와 파란 상자가 겹치는 방을 완성합니다. 각 수업에서 코드 한 곳을 일부러 바꾸어 그림이 왜 달라지는지 확인합니다.
 
-[실습 영상 보기 · 6분 03초](https://hcds-optix-lab.aister.chatgpt.site/programming.html) · [실습 안내](OpenGL/01-Triangle/README.md) · [1080p MP4와 한국어 자막](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/gl01-v1.0)
+| 강의 | A · OpenGL 3.3 / GLSL | B · Direct3D 11 / HLSL | 직접 확인할 질문 |
+|---|---|---|---|
+| 01 첫 삼각형 | [재생 6:03](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL01) · [GL01 코드](OpenGL/01-Triangle) | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX01) · [DX01 코드](DirectX/01-Triangle) | 정점 두 개만 읽으면 무엇이 보일까요? |
+| 02 정점과 색 | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL02) · [GL02 코드](OpenGL/02-VertexColor) | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX02) · [DX02 코드](DirectX/02-VertexColor) | 색의 시작 위치가 8바이트인 이유는 뭘까요? |
+| 03 인덱스 큐브 | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL03) · [GL03 코드](OpenGL/03-IndexedCube) | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX03) · [DX03 코드](DirectX/03-IndexedCube) | 삼각형 12개에 번호는 몇 개일까요? |
+| 04 깊이와 카메라 | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL04) · [GL04 코드](OpenGL/04-DepthRoom) | [재생 5:10](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX04) · [DX04 코드](DirectX/04-DepthRoom) | 순서를 바꿔도 앞의 상자가 보일까요? |
 
-정점 세 개를 직접 입력하고 색을 바꾼 뒤, 빌드에 성공해도 삼각형이 사라지는 이유를 찾아봅니다. 아래 그림은 같은 프로그램을 수정하며 GPU에서 읽은 실제 결과입니다.
+| 01 · 정점 | 02 · 보간 | 03 · 인덱스 | 04 · 깊이 |
+|---|---|---|---|
+| ![첫 삼각형](OpenGL/01-Triangle/Reference/Solution.png) | ![RGB 삼각형](OpenGL/02-VertexColor/Reference/Solution.png) | ![세 면이 보이는 큐브](OpenGL/03-IndexedCube/Reference/Solution.png) | ![두 상자가 놓인 방](OpenGL/04-DepthRoom/Reference/Solution.png) |
 
-| [시작 코드](OpenGL/01-Triangle/Start/main.cpp) | [완성 코드](OpenGL/01-Triangle/Solution/main.cpp) | [도전 과제](OpenGL/01-Triangle/Challenge/main.cpp) |
-|---|---|---|
-| ![빈 화면](OpenGL/01-Triangle/Reference/Start.png) | ![파란 삼각형](OpenGL/01-Triangle/Reference/Solution.png) | ![윗점을 옮긴 삼각형](OpenGL/01-Triangle/Reference/Challenge.png) |
+## 첫 실행
 
-## 시작 방법
+Windows에서 Visual Studio의 **C++를 사용한 데스크톱 개발**, Windows SDK, CMake 3.20 이상을 준비합니다. A는 OpenGL 3.3 Core를 지원하는 그래픽 드라이버를 사용합니다. B는 DirectX의 Direct3D 11을 사용합니다.
 
-Windows에서 Visual Studio의 **C++를 사용한 데스크톱 개발**과 CMake를 설치하고 OpenGL 3.3 이상을 지원하는 드라이버를 준비합니다. 내려받은 저장소의 최상위 폴더에서 아래 명령을 실행하세요.
+저장소 전체를 내려받아 압축을 풀고 최상위 폴더에서 PowerShell을 여세요. 아래 첫 줄은 A 트랙용입니다. B 트랙은 첫 줄을 `cd DirectX/01-Triangle`로 바꾸세요.
 
 ~~~powershell
 cd OpenGL/01-Triangle
@@ -23,23 +28,21 @@ cmake --build build --config Release --target Start
 .\build\Release\Start.exe
 ~~~
 
-짙은 남색 창이 뜨면 성공입니다. Esc 키로 창을 닫고 [실습 안내](OpenGL/01-Triangle/README.md)에 따라 Start/main.cpp를 수정하세요. 처음에는 공통 코드가 창 생성과 버퍼 전송을 맡습니다. 세 가지 예제를 모두 빌드한 후에는 CTest로 결과를 확인할 수 있습니다.
+1강에서 남색 창이 뜨면 준비가 끝났습니다. Esc 키로 창을 닫으세요. 강의별 폴더의 README를 보며 `Start/main.cpp`를 수정하고 저장한 뒤 마지막 두 명령을 다시 실행합니다. 영상의 실행 화면은 실행 파일 이름 뒤에 `--capture frame.ppm`을 붙여 저장한 GPU 출력입니다.
 
-## 학습 경로
+- **Start**에서 과제를 직접 구현하고 **Solution**과 비교합니다. **Challenge**에는 마지막 실험의 풀이가 있습니다.
+- **Reference**에서 세 단계의 예상 화면을 확인하세요. 4강은 순서를 바꾼 도전 과제와 완성 예제의 결과가 같아야 합니다.
+- **[Shared/scene.h](Shared/scene.h)**에서 3·4강의 도형과 카메라를 살펴보세요. 두 API의 코드와 공통 데이터를 함께 두어야 빌드됩니다.
 
-아래 표는 이후 제작할 강의를 포함한 계획입니다. 두 입문 트랙 모두 C++로 호스트 코드를 작성합니다. OpenGL과 Direct3D는 그래픽스 API이며, 셰이더 언어는 각각 GLSL과 HLSL을 사용합니다.
+전체 예제의 검사를 실행하려면 강의 폴더에서 다음 명령을 사용하세요. 시작 코드를 수정했다면 강의 안내에 적힌 검사 대상을 확인하세요.
 
-| 입문 트랙 | 기초 | 셰이더 | 응용 | 선택할 수 있는 심화 트랙 |
-|---|---|---|---|---|
-| A | OpenGL | GLSL | 재질·그림자·컴퓨트 셰이더 | Vulkan, OptiX 또는 둘 다 |
-| B | DirectX의 Direct3D 11 | HLSL | 재질·그림자·컴퓨트 셰이더 | Vulkan, OptiX 또는 둘 다 |
+~~~powershell
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+~~~
 
-한 트랙에서 방 장면과 입자 분수를 완성하면 다음 단계를 선택합니다. 두 입문 트랙을 모두 이수할 필요는 없습니다.
+## 입문 다음 단계
 
-- **Vulkan**에서 같은 데이터를 새 렌더러로 옮기며 자원 관리와 동기화를 배웁니다.
-- **OptiX**에서 같은 장면으로 카메라 광선과 누적 렌더링을 구현합니다. 지원되는 NVIDIA GPU와 CUDA C++ 준비 실습이 필요합니다.
-- **최종 프로젝트**에서 기존 렌더러와 새 렌더러를 같은 카메라로 비교합니다. 해상도, GPU, 렌더링 설정, 측정 구간을 함께 기록합니다.
+후속 실습은 A의 GLSL과 B의 HLSL에서 각각 텍스처와 조명, 재질과 그림자, 컴퓨트 셰이더를 다룰 계획입니다. 어느 경로에서든 Vulkan과 OptiX 중 하나 또는 둘 다 선택할 수 있습니다. OptiX 실습에는 지원되는 NVIDIA GPU와 CUDA C++ 환경이 필요합니다.
 
-## 이론 복습
-
-[01 프리미티브와 3차원 공간 표현](https://hcds-optix-lab.aister.chatgpt.site/courses.html#01)에서 점 세 개가 면을 만드는 원리를, [03 래스터라이제이션](https://hcds-optix-lab.aister.chatgpt.site/courses.html#03)에서 면이 픽셀을 채우는 과정을 확인할 수 있습니다.
+[이론 01 프리미티브와 3차원 공간 표현](https://hcds-optix-lab.aister.chatgpt.site/courses.html#01) · [이론 02 카메라와 색](https://hcds-optix-lab.aister.chatgpt.site/courses.html#02) · [이론 03 래스터라이제이션](https://hcds-optix-lab.aister.chatgpt.site/courses.html#03)

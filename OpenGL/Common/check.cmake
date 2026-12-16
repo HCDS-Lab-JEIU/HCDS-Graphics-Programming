@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+set(image "${CASE}.ppm")
+execute_process(COMMAND "${PROGRAM}" --capture "${image}" COMMAND_ERROR_IS_FATAL ANY)
+file(SIZE "${image}" size)
+if(NOT size EQUAL 1555215)
+  message(FATAL_ERROR "Expected a 960 x 540 PPM frame.")
+endif()
+
+# Pixels are well away from rasterization edges. Allow small rounding differences.
+function(expect_pixel x y red green blue)
+  math(EXPR offset "15 + (${y} * 960 + ${x}) * 3")
+  foreach(channel IN ITEMS red green blue)
+    file(READ "${image}" byte OFFSET ${offset} LIMIT 1 HEX)
+    math(EXPR difference "0x${byte} - ${${channel}}")
+    if(difference LESS -2 OR difference GREATER 2)
+      message(FATAL_ERROR "${CASE} (${x}, ${y}) unexpected ${channel} channel, got 0x${byte}.")
+    endif()
+    math(EXPR offset "${offset} + 1")
+  endforeach()
+endfunction()
+
+expect_pixel(10 10 6 18 37)
+include("${TEST}")
