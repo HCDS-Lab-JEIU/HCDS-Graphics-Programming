@@ -2,7 +2,28 @@
 
 [강의실](https://hcds-optix-lab.aister.chatgpt.site/programming.html) · [실습 코드 전체 받기](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/archive/refs/heads/main.zip) · [1파트 영상과 자막 8강](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/api-v1.0) · [Fast Campus 이론 15강](https://hcds-optix-lab.aister.chatgpt.site/courses.html)
 
-두 트랙 중 **한 가지를 골라 8강**을 따라가세요. C++로 세 점을 찍는 일부터 시작해 노란 상자와 파란 상자가 겹치는 방을 완성합니다. 각 수업에서 코드 한 곳을 일부러 바꾸어 그림이 왜 달라지는지 확인합니다.
+**[공통 00 · Visual Studio와 첫 빌드](https://hcds-optix-lab.aister.chatgpt.site/programming.html#PC00)**에서 시작하세요. C++ 디버거로 정점 하나의 크기를 재고, 두 트랙 중 하나를 골라 첫 삼각형부터 노란 상자와 파란 상자가 겹치는 방까지 만들어 봅니다.
+
+## 수강 순서와 준비편 5강
+
+전체 21강 중 한 트랙을 따라가면 공통 1강, 트랙별 준비 2강, 본 실습 8강으로 총 11강입니다. 04강을 마쳤다면 같은 트랙의 셰이더 준비편부터 이어 보세요.
+
+| 트랙 | 공통 | API 준비 | API 입문 | 셰이더 준비 | 셰이더 기초 |
+| --- | --- | --- | --- | --- | --- |
+| A · OpenGL | [PC00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#PC00) | [GL00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL00) | GL01~GL04 | [GS00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GS00) | GL05~GL08 |
+| B · DirectX | [PC00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#PC00) | [DX00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX00) | DX01~DX04 | [HS00](https://hcds-optix-lab.aister.chatgpt.site/programming.html#HS00) | DX05~DX08 |
+
+[준비편 설치 안내](StartHere/README.md) · [실습지와 해설](StartHere/Practice.md) · [준비편 영상과 자막 5강](https://github.com/HCDS-Lab-JEIU/HCDS-Graphics-Programming/releases/tag/setup-v1.0)
+
+| 00강 재생 · 각 5분 10초 | 실습 목표 | 예제 |
+| --- | --- | --- |
+| [PC00 · Visual Studio와 첫 빌드](https://hcds-optix-lab.aister.chatgpt.site/programming.html#PC00) | CMake로 빌드하고 중단점에서 정점 크기 확인하기 | [공통 C++](StartHere/Common) |
+| [GL00 · OpenGL 창과 렌더 루프](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GL00) | GLFW와 GLAD 2로 창을 열고 배경색 바꾸기 | [OpenGL](StartHere/OpenGL) |
+| [DX00 · Direct3D 11과 스왑 체인](https://hcds-optix-lab.aister.chatgpt.site/programming.html#DX00) | 창을 늘렸을 때 어떤 자원을 다시 만드는지 추적하기 | [DirectX](StartHere/DirectX) |
+| [GS00 · GLSL 파일과 컴파일](https://hcds-optix-lab.aister.chatgpt.site/programming.html#GS00) | 컴파일 오류를 고치고 삼각형을 노란색으로 바꾸기 | [정점](StartHere/OpenGL/triangle.vert) · [조각](StartHere/OpenGL/triangle.frag) |
+| [HS00 · HLSL 진입점과 입력 레이아웃](https://hcds-optix-lab.aister.chatgpt.site/programming.html#HS00) | 두 진입점을 연결하고 색이 바뀌는 단계 찾기 | [HLSL](StartHere/DirectX/triangle.hlsl) |
+
+준비편은 `StartHere` 안에서 빌드합니다. GS00은 GL00의 프로젝트를, HS00은 DX00의 프로젝트를 다시 사용합니다. 01~08강은 저장소 최상위의 `OpenGL` 또는 `DirectX` 폴더에서 진행합니다.
 
 ## 1파트 · 그래픽스 API 입문
 
@@ -36,15 +57,15 @@
 
 2파트의 **Bug**는 실행되는 오류 사례입니다. **Solution**과 비교하며 값 하나를 고쳤을 때 어떤 픽셀이 달라졌는지 확인하세요. 예를 들어 08강의 뒷벽은 출력 변환이 없으면 46, 한 번이면 118, 두 번이면 181입니다. 선형 입력을 0.5로 바꾸는 도전 과제에서는 188입니다.
 
-## 첫 실행
+## 본 실습 01강 실행
 
-Windows에서 Visual Studio의 **C++를 사용한 데스크톱 개발**, Windows SDK, CMake 3.20 이상을 준비합니다. A는 OpenGL 3.3 Core를 지원하는 그래픽 드라이버를 사용합니다. B는 DirectX의 Direct3D 11을 사용합니다.
+Windows에서 Visual Studio의 **C++를 사용한 데스크톱 개발**, Windows SDK와 CMake를 준비합니다. 프로젝트의 CMake 최소 버전은 3.20입니다. [Visual Studio 생성기](StartHere/Common/README.md)는 2022에서 CMake 3.21 이상, 2026에서 4.2 이상이 필요합니다. A는 OpenGL 3.3 Core를 지원하는 그래픽 드라이버를 사용합니다. B는 DirectX의 Direct3D 11을 사용합니다.
 
-저장소 전체를 내려받아 압축을 풀고 최상위 폴더에서 PowerShell을 여세요. 아래 첫 줄은 A 트랙용입니다. B 트랙은 첫 줄을 `cd DirectX/01-Triangle`로 바꾸세요.
+저장소 전체를 내려받아 압축을 풀고 최상위 폴더에서 개발자 PowerShell을 여세요. 아래 첫 줄은 A 트랙용입니다. B 트랙은 첫 줄을 `Set-Location DirectX/01-Triangle`로 바꾸세요.
 
 ~~~powershell
-cd OpenGL/01-Triangle
-cmake -S . -B build
+Set-Location OpenGL/01-Triangle
+cmake -S . -B build -A x64
 cmake --build build --config Release --target Start
 .\build\Release\Start.exe
 ~~~
